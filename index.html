@@ -1,1 +1,99 @@
-hi 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Drop Mart - Shop. Drop. Collect.</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">DROP<span>MART</span></div>
+
+        <div class="header-actions">
+            <button onclick="showLogin()">Login</button>
+            <button class="sell-btn">Sell on Drop Mart</button>
+        </div>
+    </header>
+
+    <section class="hero">
+
+        <h1>Everything you need, <span>in one place.</span></h1>
+
+        <p>Discover products. Shop from trusted sellers. Collect with ease.</p>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+            placeholder="Search for products...">
+
+            <button onclick="searchProducts()">Search</button>
+        </div>
+
+    </section>
+
+    <section class="categories">
+
+        <h2>Explore Categories</h2>
+
+        <div class="category-list">
+            <div>📱 Electronics</div>
+            <div>👕 Fashion</div>
+            <div>🛋️ Furniture</div>
+            <div>🏠 Home</div>
+            <div>🚗 Vehicles</div>
+            <div>💻 Computers</div>
+        </div>
+
+    </section>
+
+    <section class="products">
+
+        <h2>Popular Products</h2>
+
+        <div class="product-grid" id="productGrid">
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30f?w=500"
+                alt="Headphones">
+
+                <h3>Wireless Headphones</h3>
+                <p>₦25,000</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+                alt="Watch">
+
+                <h3>Classic Wristwatch</h3>
+                <p>₦18,000</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+                alt="Sneakers">
+
+                <h3>Sport Sneakers</h3>
+                <p>₦35,000</p>
+                <button>Add to Cart</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <h2>DROP MART</h2>
+        <p>Shop. Drop. Collect.</p>
+        <p>© 2026 Drop Mart. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
