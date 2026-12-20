@@ -1,99 +1,330 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Drop Mart - Shop. Drop. Collect.</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drop Mart - Shop. Drop. Collect.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1230;--blue:#1b4fd8;--orange:#ff8a00;--ink:#17203a;--line:#e3e6ef;--tint:#eef2fb;--bg:#f6f8fd;--mute:#59627a}
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:78px;font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.4}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+[hidden]{display:none!important}
+.top{background:var(--navy);padding:10px 14px 14px;border-bottom:3px solid var(--orange)}
+.bar{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto 10px}
+.logo img{display:block;height:38px;width:auto}
+.icons{display:flex;gap:6px}
+.ib{position:relative;background:none;border:0;color:#fff;padding:6px;cursor:pointer;display:grid;place-items:center}
+.ib svg,.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:-2px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#e5322d;color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center;padding:0 4px}
+#searchForm{position:relative;max-width:1000px;margin:0 auto}
+#searchForm svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+#q{width:100%;padding:12px 16px 12px 44px;border:0;border-radius:999px;background:#fff;color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:14px 14px 20px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:20px 18px;border-radius:16px;color:#fff;background:linear-gradient(120deg,#0b2a8f,#1546c9 60%,#2a6bf5)}
+.banner h1{margin:0 0 6px;font-size:clamp(1.6rem,7vw,2.3rem);line-height:1.1;font-weight:800}
+.banner em{color:var(--orange)}
+.banner p{margin:0 0 14px;max-width:230px}
+.art{display:flex;font-size:clamp(2.2rem,11vw,3.6rem);filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.art span:nth-child(2){margin:0 -6px;transform:rotate(8deg)}
+.btn{background:var(--orange);color:var(--navy);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:700}
+.btn:hover{background:#e67a00}
+.full{width:100%;margin-top:10px;border-radius:10px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
+.sec h2{margin:0;font-size:1.3rem;font-weight:700}
+.more{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer}
+.cats,.vendors{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cat{flex:0 0 84px;display:grid;justify-items:center;gap:4px;padding:10px 4px;background:var(--tint);border:2px solid transparent;border-radius:12px;font-size:.78rem;font-weight:500;cursor:pointer;color:var(--ink)}
+.cat span{font-size:2.1rem;line-height:1.1}
+.cat.on{border-color:var(--blue);background:#fff}
+.vendor{flex:0 0 150px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.vendor.on{border-color:var(--blue)}
+.vendor small{display:block;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}}
+.card{display:grid;grid-template-columns:40% 1fr;gap:8px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.pimg{position:relative;aspect-ratio:1;align-self:start;border-radius:10px;background:var(--tint);display:grid;place-items:center;font-size:2.4rem;overflow:hidden}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pinfo{min-width:0;display:flex;flex-direction:column;gap:2px}
+.pinfo h3{margin:0;font-size:.85rem;font-weight:600;line-height:1.2}
+.pinfo .by{font-size:.68rem}
+.rate{margin:0;font-size:.7rem;color:var(--mute)}
+.rate b{color:#f5a300}
+.price{margin:0;font-weight:800;color:var(--navy)}
+.addbtn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:7px 2px;font-size:.68rem;font-weight:600;white-space:nowrap;cursor:pointer}
+.addbtn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.by{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;text-align:left}
+.note{color:var(--mute);margin:0}
+.flash{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border-radius:14px;color:#fff;background:linear-gradient(100deg,#ff7a00,#ffa11a)}
+.flash .bolt{font-size:2rem}
+.flash div:nth-child(2){flex:1}
+.flash b{display:block;font-size:1.2rem}
+.flash span{font-size:.8rem}
+.navybtn{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+footer{text-align:center;padding:4px 16px 0;color:var(--mute);font-size:.8rem}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#fff;border-top:1px solid var(--line)}
+.tabs button{position:relative;flex:1;background:none;border:0;padding:8px 0 10px;display:grid;justify-items:center;gap:2px;color:#2b3350;font-size:.75rem;font-weight:500;cursor:pointer}
+.tabs button.on{color:var(--blue);font-weight:700}
+.tabs button.on::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:3px;border-radius:3px;background:var(--blue)}
+.tabs .badge{top:2px;right:calc(50% - 22px)}
+dialog{border:0;border-radius:12px;padding:0;width:min(440px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dbody{padding:18px}
+.dhead{display:flex;justify-content:space-between;align-items:center}
+.dhead h2{margin:0}
+.x{background:none;border:0;font-size:1.3rem;cursor:pointer}
+.menu .dhead{background:var(--navy);margin:-18px -18px 8px;padding:10px 14px;border-radius:12px 12px 0 0}
+.menu .x{color:#fff}
+.menulogo{height:72px;width:auto}
+.mitem{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 4px;font-weight:600;cursor:pointer;color:var(--ink)}
+label{display:block;margin:10px 0 4px;font-size:.9rem;font-weight:600}
+.fld{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.del{background:none;border:0;color:#b3261e;cursor:pointer}
+.total{font-size:1.1rem;text-align:right;margin:14px 0 0}
+.steps{list-style:none;padding:0;margin:10px 0}
+.steps li{padding:5px 0;color:var(--mute)}
+.steps li.ok{color:var(--navy);font-weight:600}
+#toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;display:none;z-index:20}
+</style>
 </head>
-
 <body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#"><img src="logo-wordmark.png" alt="Drop Mart"></a>
+    <div class="icons">
+      <button class="ib" id="cartBtn" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></svg><span class="badge cc" hidden>0</span></button>
+      <button class="ib" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <form id="searchForm" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search products or vendors..." aria-label="Search products or vendors"></form>
+</header>
 
-    <header>
-        <div class="logo">DROP<span>MART</span></div>
+<main>
+  <section class="banner">
+    <div>
+      <h1>Everything you <em>need.</em></h1>
+      <p>Discover amazing products at great prices.</p>
+      <button class="btn" data-go="#productsTitle">Shop Now &rarr;</button>
+    </div>
+    <div class="art" aria-hidden="true"><span>🎧</span><span>📱</span><span>👟</span></div>
+  </section>
 
-        <div class="header-actions">
-            <button onclick="showLogin()">Login</button>
-            <button class="sell-btn">Sell on Drop Mart</button>
-        </div>
-    </header>
+  <div class="sec"><h2 id="catsTitle">Categories</h2><button class="more" data-clear>Explore all &rarr;</button></div>
+  <div id="cats" class="cats"></div>
 
-    <section class="hero">
+  <div class="sec"><h2 id="vendorsTitle">Vendors</h2><button class="more" id="sellLink">Sell on Drop Mart &rarr;</button></div>
+  <div id="vendors" class="vendors"></div>
 
-        <h1>Everything you need, <span>in one place.</span></h1>
+  <div class="sec"><h2 id="productsTitle">Trending Products</h2><button class="more" data-clear>See all &rarr;</button></div>
+  <div id="products" class="grid"></div>
 
-        <p>Discover products. Shop from trusted sellers. Collect with ease.</p>
+  <section class="flash">
+    <div class="bolt" aria-hidden="true">⚡</div>
+    <div><b>Flash Sale!</b><span>Grab amazing deals before they are gone!</span></div>
+    <button class="navybtn" data-go="#productsTitle">Shop Deals &rarr;</button>
+  </section>
+</main>
 
-        <div class="search-box">
-            <input type="text" id="searchInput"
-            placeholder="Search for products...">
+<footer>&copy; 2026 Drop Mart. All rights reserved.</footer>
 
-            <button onclick="searchProducts()">Search</button>
-        </div>
+<nav class="tabs" aria-label="Main">
+  <button class="on" data-go="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+  <button data-go="#catsTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Explore</span></button>
+  <button id="navCart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></svg><span>Cart</span><b class="badge cc" hidden>0</b></button>
+  <button id="navAccount"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Account</span></button>
+</nav>
 
-    </section>
+<dialog id="menuD"><div class="dbody menu">
+  <div class="dhead"><img class="menulogo" src="logo.png" alt="Drop Mart"><button class="x" data-close aria-label="Close">&#10005;</button></div>
+  <button class="mitem" id="loginBtn">Login</button>
+  <button class="mitem" id="sellBtn">Sell on Drop Mart</button>
+  <button class="mitem" data-go="#vendorsTitle" data-close>Browse vendors</button>
+</div></dialog>
 
-    <section class="categories">
+<dialog id="cartD"><div class="dbody">
+  <div class="dhead"><h2>Your cart</h2><button class="x" data-close aria-label="Close">&#10005;</button></div>
+  <div id="cartItems"></div>
+  <p class="total">Total: <b id="cartTotal">&#8358;0</b></p>
+  <button class="btn full" id="checkout">Checkout</button>
+</div></dialog>
 
-        <h2>Explore Categories</h2>
+<dialog id="loginD"><div class="dbody">
+  <div class="dhead"><h2>Login</h2><button class="x" data-close aria-label="Close">&#10005;</button></div>
+  <form id="loginForm">
+    <label for="email">Email</label><input class="fld" id="email" type="email" required>
+    <label for="pass">Password</label><input class="fld" id="pass" type="password" minlength="4" required>
+    <button class="btn full">Login</button>
+  </form>
+</div></dialog>
 
-        <div class="category-list">
-            <div>📱 Electronics</div>
-            <div>👕 Fashion</div>
-            <div>🛋️ Furniture</div>
-            <div>🏠 Home</div>
-            <div>🚗 Vehicles</div>
-            <div>💻 Computers</div>
-        </div>
+<dialog id="sellD"><div class="dbody">
+  <div class="dhead"><h2>Sell on Drop Mart</h2><button class="x" data-close aria-label="Close">&#10005;</button></div>
+  <div id="verifyBox">
+    <p class="note">Verify your seller account to start selling. Finish all 4 steps.</p>
+    <ol id="stepList" class="steps"></ol>
+    <div id="stepForm"></div>
+    <p class="note" id="demoNote"></p>
+  </div>
+  <form id="sellForm" hidden>
+    <label for="pStore">Store name</label><input class="fld" id="pStore" required>
+    <label for="pName">Product name</label><input class="fld" id="pName" required>
+    <label for="pPrice">Price (&#8358;)</label><input class="fld" id="pPrice" type="number" min="1" required>
+    <label for="pCat">Category</label><select class="fld" id="pCat"></select>
+    <label for="pImg">Image link (optional)</label><input class="fld" id="pImg" type="url" placeholder="https://...">
+    <button class="btn full">List product</button>
+  </form>
+</div></dialog>
 
-    </section>
+<div id="toast" role="status"></div>
 
-    <section class="products">
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => "\u20A6" + Number(n).toLocaleString("en-NG");
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
 
-        <h2>Popular Products</h2>
+const CATS = [["📱","Electronics"],["👕","Fashion"],["💄","Beauty"],["🏠","Home"],["⌚","Accessories"],["👟","Shoes"]];
+const BASE = [
+  {id:1,vendor:"Lagos Gadgets",name:"Wireless Headphones",price:25000,cat:"Electronics",rating:4.8,reviews:"12k+",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30f?w=500"},
+  {id:2,vendor:"Time House",name:"Classic Wristwatch",price:18000,cat:"Accessories",rating:4.7,reviews:"8k+",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+  {id:3,vendor:"Sole Street",name:"Sport Sneakers",price:35000,cat:"Shoes",rating:4.8,reviews:"10k+",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+  {id:4,vendor:"Style Avenue",name:"Ladies Handbag",price:18000,cat:"Fashion",rating:4.6,reviews:"6k+",emoji:"👜",img:""}
+];
 
-        <div class="product-grid" id="productGrid">
+let mine = store.get("dm_products", []);
+let cart = store.get("dm_cart", {});
+let user = store.get("dm_user", null);
+let cat = "", query = "", vendor = "";
+const all = () => BASE.concat(mine);
+const vn = p => p.vendor || "Independent seller";
+const match = p => (p.name + " " + vn(p)).toLowerCase().includes(query);
 
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30f?w=500"
-                alt="Headphones">
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(toast.id); toast.id = setTimeout(() => t.style.display = "none", 2200);
+}
 
-                <h3>Wireless Headphones</h3>
-                <p>₦25,000</p>
-                <button>Add to Cart</button>
-            </div>
+function renderCats(){
+  $("#cats").innerHTML = CATS.map(([i,n]) =>
+    `<button class="cat${cat===n?" on":""}" data-cat="${n}"><span>${i}</span>${n}</button>`).join("");
+  $("#pCat").innerHTML = CATS.map(([i,n]) => `<option>${n}</option>`).join("");
+}
 
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
-                alt="Watch">
+const CART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></svg>';
+function renderProducts(){
+  const list = all().filter(p => (!cat || p.cat === cat) && (!vendor || vn(p) === vendor) && match(p));
+  $("#productsTitle").textContent = vendor ? "Products from " + vendor : cat ? cat : (query ? "Search results" : "Trending Products");
+  const emo = p => p.emoji || (CATS.find(c => c[1] === p.cat) || ["🛍️"])[0];
+  $("#products").innerHTML = list.length ? list.map(p =>
+    `<div class="card"><div class="pimg"><span>${emo(p)}</span>${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.remove()">` : ""}</div>
+     <div class="pinfo"><h3>${esc(p.name)}</h3>
+     <button class="by" data-vendor="${esc(vn(p))}">${esc(vn(p))}</button>
+     <p class="rate">${p.rating ? "<b>★</b> " + p.rating + " (" + esc(p.reviews) + ")" : "New"}</p>
+     <p class="price">${fmt(p.price)}</p>
+     <button class="addbtn" data-add="${p.id}">${CART_SVG} Add to Cart</button></div></div>`).join("")
+    : '<p class="note">No products found here yet. Sellers can list one with Sell on Drop Mart.</p>';
+}
 
-                <h3>Classic Wristwatch</h3>
-                <p>₦18,000</p>
-                <button>Add to Cart</button>
-            </div>
+function renderVendors(){
+  const count = {};
+  all().filter(match).forEach(p => { count[vn(p)] = (count[vn(p)] || 0) + 1; });
+  const names = Object.keys(count).sort();
+  $("#vendors").innerHTML = names.length ? names.map(v =>
+    `<button class="vendor${vendor===v?" on":""}" data-vendor="${esc(v)}"><b>${esc(v)}</b><small>${count[v]} product${count[v]>1?"s":""}</small></button>`).join("")
+    : '<p class="note">No vendors match your search.</p>';
+}
 
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
-                alt="Sneakers">
+function renderCart(){
+  const items = Object.entries(cart).map(([id,q]) => ({p: all().find(x => x.id == id), q})).filter(x => x.p);
+  const count = items.reduce((s,x) => s + x.q, 0);
+  const total = items.reduce((s,x) => s + x.q * x.p.price, 0);
+  document.querySelectorAll(".cc").forEach(b => { b.textContent = count; b.hidden = !count; });
+  $("#cartTotal").textContent = fmt(total);
+  $("#cartItems").innerHTML = items.length ? items.map(({p,q}) =>
+    `<div class="row"><div>${esc(p.name)}<br><small>${fmt(p.price)}</small></div>
+     <div class="qty"><button data-dec="${p.id}" aria-label="Less">-</button>${q}<button data-inc="${p.id}" aria-label="More">+</button></div>
+     <button class="del" data-del="${p.id}">Remove</button></div>`).join("")
+    : '<p class="note">Your cart is empty. Add something you like.</p>';
+  store.set("dm_cart", cart);
+}
 
-                <h3>Sport Sneakers</h3>
-                <p>₦35,000</p>
-                <button>Add to Cart</button>
-            </div>
+function renderUser(){ $("#loginBtn").textContent = user ? "Logout (" + user.name + ")" : "Login"; }
 
-        </div>
+// Shop buttons
+$("#products").addEventListener("click", e => {
+  const id = e.target.dataset.add; if (!id) return;
+  cart[id] = (cart[id] || 0) + 1; renderCart(); toast("Added to cart");
+});
+$("#cats").addEventListener("click", e => {
+  const c = e.target.dataset.cat; if (!c) return;
+  cat = (cat === c) ? "" : c; vendor = ""; renderCats(); renderVendors(); renderProducts();
+});
+$("#searchForm").addEventListener("submit", e => {
+  e.preventDefault(); query = $("#q").value.trim().toLowerCase(); cat = ""; vendor = "";
+  renderCats(); renderVendors(); renderProducts();
+  $("#vendorsTitle").scrollIntoView({behavior:"smooth"});
+});
 
-    </section>
+function pickVendor(e){
+  const b = e.target.closest("[data-vendor]"); if (!b) return;
+  vendor = (vendor === b.dataset.vendor) ? "" : b.dataset.vendor; cat = "";
+  renderCats(); renderVendors(); renderProducts();
+  if (vendor) $("#productsTitle").scrollIntoView({behavior:"smooth"});
+}
+$("#vendors").addEventListener("click", pickVendor);
+$("#products").addEventListener("click", pickVendor);
 
-    <footer>
-        <h2>DROP MART</h2>
-        <p>Shop. Drop. Collect.</p>
-        <p>© 2026 Drop Mart. All rights reserved.</p>
-    </footer>
+// Cart
+const openCart = () => { renderCart(); $("#cartD").showModal(); };
+$("#cartBtn").onclick = openCart; $("#navCart").onclick = openCart;
+$("#cartItems").addEventListener("click", e => {
+  const d = e.target.dataset;
+  if (d.inc) cart[d.inc]++;
+  else if (d.dec) { cart[d.dec]--; if (cart[d.dec] < 1) delete cart[d.dec]; }
+  else if (d.del) delete cart[d.del];
+  else return;
+  renderCart();
+});
+$("#checkout").onclick = () => {
+  if (!Object.keys(cart).length) return toast("Your cart is empty");
+  if (!user) { $("#cartD").close(); $("#loginD").showModal(); return toast("Please login to checkout"); }
+  toast("Checkout is coming soon");
+};
 
-    <script src="script.js"></script>
+// Login
+$("#loginBtn").onclick = () => {
+  $("#menuD").close();
+  if (user) { user = null; store.set("dm_user", null); renderUser(); return toast("Logged out"); }
+  $("#loginD").showModal();
+};
+$("#loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const email = $("#email").value.trim();
+  user = {email, name: email.split("@")[0]}; store.set("dm_user", user);
+  renderUser(); $("#loginD").close(); e.target.reset(); toast("Welcome, " + user.name);
+});
 
-</body>
-</html>
+// Seller verification
+const DEMO = true;    // set to false when you have a real server
+const API_URL = "";   // your server address, for example https://api.example.com
+const STEPS = [["contact","Phone or email verification"],["id","Identity verification"],["bank","Bank verification"]];
+let seller = store.get("dm_seller", {});
+seller.done = seller.done || {}; seller.sent = seller.sent || {};
+if (seller.done.phone || seller.done.email) seller.done.contact = true;
+seller.method = seller.method || (seller.done.phone ? "phone" : seller.done.email ? "email" : "");
+
+async function api(path, data){
+  if (DEMO) return {ok:true};
+  try {
+    const r = await fetch(API_URL + path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)});
+    return await r.json();
+  } catch(e){
